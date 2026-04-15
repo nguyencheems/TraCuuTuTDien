@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Từ Điển Radix-Trie</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Load D3.js -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <div class="main-container">
+        <h1>Từ Điển Tiếng Anh</h1>
+        <p>Chọn một hành động bên dưới:</p>
+        <div class="actions">
+            <button onclick="openModal('add-modal')">Thêm từ</button>
+            <button onclick="openModal('search-modal')" class="btn-info">Tìm nghĩa</button>
+            <button onclick="openModal('delete-modal')" class="btn-danger">Xóa từ</button>
+        </div>
+    </div>
+
+    <!-- Modal Thêm Từ -->
+    <div id="add-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('add-modal')">&times;</span>
+            <h2>Thêm từ mới</h2>
+            <div class="controls">
+                <input type="text" id="add-word" placeholder="Nhập từ tiếng Anh...">
+                <input type="text" id="add-meaning" placeholder="Nhập nghĩa...">
+            </div>
+            <button onclick="addWord()" class="btn-full">Lưu từ</button>
+            <div id="add-result" class="result-msg"></div>
+        </div>
+    </div>
+
+    <!-- Modal Tìm Nghĩa -->
+    <div id="search-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('search-modal')">&times;</span>
+            <h2>Tìm nghĩa</h2>
+            <div class="controls">
+                <input type="text" id="search-word" placeholder="Nhập từ cần tìm...">
+            </div>
+            <button onclick="searchWord()" class="btn-full btn-info">Tìm kiếm</button>
+            <div id="search-result" class="result-msg"></div>
+        </div>
+    </div>
+
+    <!-- Modal Xóa Từ -->
+    <div id="delete-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('delete-modal')">&times;</span>
+            <h2>Xóa từ</h2>
+            <div class="controls">
+                <input type="text" id="delete-word" placeholder="Nhập từ cần xóa...">
+            </div>
+            <button onclick="deleteWord()" class="btn-full btn-danger">Xóa</button>
+            <div id="delete-result" class="result-msg"></div>
+        </div>
+    </div>
+
+    <!-- Vùng hiển thị cây D3.js -->
+    <div class="trie-container">
+        <svg id="trie-svg" width="100%" height="100%"></svg>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
